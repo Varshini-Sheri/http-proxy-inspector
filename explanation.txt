@@ -1,0 +1,28 @@
+Explanation of Approach and Difficulties Encountered
+
+In this project, I created a malicious proxy that operates in passive and active modes.
+
+Approach:
+Passive Mode:
+
+In this mode, the proxy captures sensitive data (emails, passwords, credit card numbers, cookies, etc.) from HTTP requests and responses using regular expressions. The captured data is logged to info_1.txt.
+Active Mode:
+
+The proxy injects JavaScript into HTML responses. The script collects the user's user agent, screen resolution, and language and sends this information back to the proxy. This data is logged to info_2.txt.
+Phishing Attack:
+
+The proxy serves a phishing page when a request is made to a predefined domain (e.g., example.com). The page contains a simple login form to simulate a phishing attack.
+Difficulties Encountered:
+Regex Matching and URL Encoding:
+
+Matching sensitive data was challenging due to URL encoding (e.g., %40 for @ and + for spaces). I had to decode and re-encode data to properly match it using regular expressions.
+Injecting JavaScript:
+
+Initially, the injected JavaScript wasn’t running due to security restrictions in the HTTP headers. I had to modify headers like Content-Length, X-XSS-Protection, and Content-Security-Policy to allow the script to run.
+Modifying Response Headers:
+
+I had to update the Content-Length header after modifying the response body, as the original value would prevent the browser from rendering the page correctly.
+Resources:
+I referred to the Python documentation for socket programming and HTTP handling.
+I used MDN Web Docs for information on JavaScript’s navigator and screen modules.
+For regular expressions, I tested patterns using Regex101.
